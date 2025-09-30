@@ -1,0 +1,1567 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "mjme",
+        "description": "API",
+        "version": "3"
+    },
+    "host": "localhost",
+    "basePath": "\/mjme\/mjme-ws",
+    "schemes": [
+        "https"
+    ],
+    "consumes": [
+        "application\/json",
+        "multipart\/form-data",
+        "application\/x-www-form-urlencoded"
+    ],
+    "produces": [
+        "application\/json"
+    ],
+    "tags": [
+        {
+            "name": "Email"
+        },
+        {
+            "name": "Log"
+        },
+        {
+            "name": "User"
+        },
+        {
+            "name": "UserRequest"
+        }
+    ],
+    "paths": {
+        "\/Email": {
+            "get": {
+                "summary": "Read many elements",
+                "parameters": [
+                    {
+                        "name": "fields",
+                        "in": "query",
+                        "description": "The fields of the object you want to get",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "The limit and offset to apply to query results. (ex: 2000, 1000 gives items from 2000 to 3000)",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "order",
+                        "in": "query",
+                        "description": "The order clause to apply to the query",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Filters to be applied. AND condition",
+                        "required": false,
+                        "type": "array",
+                        "collectionFormat": "multi",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of items",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#\/definitions\/Email"
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Email"
+                ]
+            },
+            "post": {
+                "summary": "Create",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Item to create.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/Email"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Identifier of created item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "Email"
+                ]
+            }
+        },
+        "\/Email\/{id}": {
+            "get": {
+                "summary": "Read one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Requested item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/Email"
+                        }
+                    }
+                },
+                "tags": [
+                    "Email"
+                ]
+            },
+            "put": {
+                "summary": "Update one item",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Properties of item to update.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/Email"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "Email"
+                ]
+            },
+            "delete": {
+                "summary": "Delete one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "Email"
+                ]
+            }
+        },
+        "\/Log": {
+            "get": {
+                "summary": "Read many elements",
+                "parameters": [
+                    {
+                        "name": "fields",
+                        "in": "query",
+                        "description": "The fields of the object you want to get",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "The limit and offset to apply to query results. (ex: 2000, 1000 gives items from 2000 to 3000)",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "order",
+                        "in": "query",
+                        "description": "The order clause to apply to the query",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Filters to be applied. AND condition",
+                        "required": false,
+                        "type": "array",
+                        "collectionFormat": "multi",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of items",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#\/definitions\/Log"
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Log"
+                ]
+            },
+            "post": {
+                "summary": "Create",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Item to create.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/Log"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Identifier of created item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "Log"
+                ]
+            }
+        },
+        "\/Log\/{id}": {
+            "get": {
+                "summary": "Read one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Requested item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/Log"
+                        }
+                    }
+                },
+                "tags": [
+                    "Log"
+                ]
+            },
+            "put": {
+                "summary": "Update one item",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Properties of item to update.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/Log"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "Log"
+                ]
+            },
+            "delete": {
+                "summary": "Delete one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "Log"
+                ]
+            }
+        },
+        "\/User": {
+            "get": {
+                "summary": "Read many elements",
+                "parameters": [
+                    {
+                        "name": "fields",
+                        "in": "query",
+                        "description": "The fields of the object you want to get",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "The limit and offset to apply to query results. (ex: 2000, 1000 gives items from 2000 to 3000)",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "order",
+                        "in": "query",
+                        "description": "The order clause to apply to the query",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Filters to be applied. AND condition",
+                        "required": false,
+                        "type": "array",
+                        "collectionFormat": "multi",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of items",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#\/definitions\/User"
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ]
+            },
+            "post": {
+                "summary": "Create",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Item to create.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/User"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Identifier of created item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ]
+            }
+        },
+        "\/User\/{id}": {
+            "get": {
+                "summary": "Read one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Requested item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/User"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ]
+            },
+            "put": {
+                "summary": "Update one item",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Properties of item to update.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/User"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ],
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Delete one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ],
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "\/me": {
+            "get": {
+                "summary": "Read current logged user infos",
+                "responses": {
+                    "200": {
+                        "description": "Requested item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/User"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ]
+            },
+            "put": {
+                "summary": "Update current logged user infos",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Properties of item to update.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/User"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ],
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Delete current logged user",
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "User"
+                ],
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ]
+            }
+        },
+        "\/User\/{id}\/changePassword": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "password",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "key",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update user's password",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/cancelAutoRenew": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Cancel user autorenew",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/restoreAutoRenew": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Restore user autorenew",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/updateFromBO": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "username",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "email",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "member_until",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update user FROM BO",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/sendValidationCode": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Send SMS validation Code",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/purchase": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Purchase monthly plan",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/emptyTrash": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Emptu user's trash",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/updateSource": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update default customer source",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/getActiveSource": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Get active source",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/updateAutoRenew": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "state",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update autorenew",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/updateSendSMS": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "state",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update Send SMS",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/updateNotifiyMeForCaptureExpiration": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "value",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update Notifiy Me For Capture Expiration",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/updateReceiveSMS": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "state",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Update Receive SMS",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/generateUUID": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Generate UUID for a new link",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/StringResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/generateUUIDSafe": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Generate UUID for a new link",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/StringResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/resendLink": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "uuid",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Resend link to client",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/capturePayment": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Capture a payment",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/freePayment": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "token",
+                        "in": "formData",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "summary": "Free a payment",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/getStats": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Get all transactions stats",
+                "responses": {
+                    "200": {
+                        "description": "Generic response",
+                        "schema": {
+                            "$ref": "#\/definitions\/BooleanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "\/User\/{id}\/getSmsCredit": {
+            "patch": {
+                "consumes": [
+                    "application\/x-www-form-urlencoded"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "summary": "Get SMSFactor Credits available",
+                "responses": {
+                    "200": {
+                        "schema": {
+                            "$ref": {
+                                "type": "Int"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "\/UserRequest": {
+            "get": {
+                "summary": "Read many elements",
+                "parameters": [
+                    {
+                        "name": "fields",
+                        "in": "query",
+                        "description": "The fields of the object you want to get",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "The limit and offset to apply to query results. (ex: 2000, 1000 gives items from 2000 to 3000)",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "order",
+                        "in": "query",
+                        "description": "The order clause to apply to the query",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "Filters to be applied. AND condition",
+                        "required": false,
+                        "type": "array",
+                        "collectionFormat": "multi",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of items",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#\/definitions\/UserRequest"
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "UserRequest"
+                ]
+            },
+            "post": {
+                "summary": "Create",
+                "parameters": [
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Item to create.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/UserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Identifier of created item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "UserRequest"
+                ]
+            }
+        },
+        "\/UserRequest\/{id}": {
+            "get": {
+                "summary": "Read one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Requested item.",
+                        "schema": {
+                            "$ref": "#\/definitions\/UserRequest"
+                        }
+                    }
+                },
+                "tags": [
+                    "UserRequest"
+                ]
+            },
+            "put": {
+                "summary": "Update one item",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    },
+                    {
+                        "name": "item",
+                        "in": "body",
+                        "description": "Properties of item to update.",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#\/definitions\/UserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "UserRequest"
+                ]
+            },
+            "delete": {
+                "summary": "Delete one element",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Identifier for item.",
+                        "required": true,
+                        "type": "integer"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Number of affected rows.",
+                        "schema": {
+                            "$ref": "#\/definitions\/IntegerResponse"
+                        }
+                    }
+                },
+                "tags": [
+                    "UserRequest"
+                ]
+            }
+        }
+    },
+    "definitions": {
+        "BooleanResponse": {
+            "type": "object",
+            "properties": {
+                "value": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "StringResponse": {
+            "type": "object",
+            "properties": {
+                "value": {
+                    "type": "string"
+                }
+            }
+        },
+        "IntegerResponse": {
+            "type": "object",
+            "properties": {
+                "value": {
+                    "type": "integer"
+                }
+            }
+        },
+        "NumberResponse": {
+            "type": "object",
+            "properties": {
+                "value": {
+                    "type": "number"
+                }
+            }
+        },
+        "Email": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "x-primary-key": true
+                },
+                "subject": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "change_dt": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "deleted": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "id",
+                "subject",
+                "content",
+                "change_dt",
+                "deleted"
+            ]
+        },
+        "Log": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "x-primary-key": true
+                },
+                "user_id": {
+                    "type": "integer"
+                },
+                "action": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "link": {
+                    "type": "string"
+                },
+                "change_dt": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "deleted": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "id",
+                "user_id",
+                "action",
+                "change_dt",
+                "deleted"
+            ]
+        },
+        "User": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "x-primary-key": true
+                },
+                "unique_id": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "sex": {
+                    "type": "string"
+                },
+                "birthdate": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "zipcode": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "departement": {
+                    "type": "string"
+                },
+                "dep_code": {
+                    "type": "integer"
+                },
+                "birth_lat": {
+                    "type": "number",
+                    "format": "double"
+                },
+                "birth_lng": {
+                    "type": "number",
+                    "format": "double"
+                },
+                "access_level": {
+                    "type": "integer"
+                },
+                "creation_date": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "change_dt": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "deleted": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "id",
+                "email",
+                "password"
+            ]
+        },
+        "UserRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer",
+                    "x-primary-key": true
+                },
+                "email": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "ip": {
+                    "type": "string"
+                },
+                "creation_date": {
+                    "type": "string",
+                    "format": "date-time"
+                }
+            },
+            "required": [
+                "id",
+                "email",
+                "type",
+                "creation_date"
+            ]
+        }
+    },
+    "securityDefinitions": {
+        "basicAuth": {
+            "description": "Global Security",
+            "type": "basic"
+        }
+    }
+}

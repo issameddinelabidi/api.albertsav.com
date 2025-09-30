@@ -1,0 +1,8 @@
+{
+    "require": {
+        "aws/aws-sdk-php": "^3.112",
+        "sendinblue/api-v3-sdk": "8.x.x",
+        "stripe/stripe-php": "^9.0",
+        "getbrevo/brevo-php": "1.x.x"
+    }
+}

@@ -1,0 +1,1 @@
+{"_nx_sqlForList":{"level":0},"_nx_sqlForDelete":{"level":100},"_nx_sqlForUpdate":{"level":100},"_nx_sqlForGet":{"level":0},"contact":{"level":0,"params":["token","type"]},"getStripeInvoices":{"level":100,"params":[]},"_nx_sqlForCreate":{"level":0}}
